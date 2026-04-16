@@ -10,6 +10,23 @@ Parse and export Adobe Illustrator `.ai` files to SVG, PNG, and JSON all from cl
 - Rebuilds `.ai` files from SVG edits, preserving CMYK and spot colors via a metadata sidecar
 - Handles AI9 through AI24+ formats, including Zstandard and zlib compression
 
+## Why not just use Inkscape / Ghostscript / pdftocairo?
+
+Most "convert .ai to SVG" tools just treat the `.ai` as a PDF and run it through a PDF-to-SVG converter. That's fine if you only need the shapes on the page. You lose the layers, the CMYK values, the spot colors, and any way to save it back as a real `.ai`.
+
+|                                   | ai-exporter | Inkscape CLI | Ghostscript / pdftocairo | Adobe Illustrator scripting |
+|-----------------------------------|:-----------:|:------------:|:------------------------:|:---------------------------:|
+| No Illustrator license required   | yes         | yes          | yes                      | no                          |
+| No external binary required       | yes         | no           | no                       | no                          |
+| Parses native PGF PostScript      | yes         | no (PDF only)| no (PDF only)            | yes                         |
+| Preserves CMYK color values       | yes         | no (RGB)     | no (RGB)                 | yes                         |
+| Preserves spot colors             | yes         | no           | no                       | yes                         |
+| Handles AI24+ Zstandard streams   | yes         | no           | no                       | yes                         |
+| Round-trip: SVG → .ai             | yes         | no           | no                       | yes                         |
+| License                           | MIT         | GPL          | AGPL / commercial        | proprietary                 |
+
+The reverse path is the main reason this exists. Open the SVG wherever you like, change colors or paths, and rebuild the `.ai` with the CMYK and spot-color values intact. That works because the extractor drops a `.ai-meta.json` sidecar next to the SVG holding the color info SVG itself can't store.
+
 ## Setup
 
 Requires Python 3.10+.
