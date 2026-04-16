@@ -1,0 +1,6 @@
+click>=8.0,<9
+pikepdf>=9.0,<11
+Pillow>=10.3,<12
+rich>=13.0,<14
+zstandard>=0.20,<1
+defusedxml>=0.7.1,<1

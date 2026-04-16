@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-exporter"
+version = "1.0.0"
+description = "Native .ai format parser & exporter — no Illustrator required"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "click>=8.0,<9",
+    "pikepdf>=9.0,<11",
+    "Pillow>=10.3,<12",
+    "rich>=13.0,<14",
+    "zstandard>=0.20,<1",
+    "defusedxml>=0.7.1,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "pip-audit",
+]
+
+[project.scripts]
+ai-export = "ai_exporter.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

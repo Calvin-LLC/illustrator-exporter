@@ -1,0 +1,53 @@
+# Claude Code
+.claude/
+.mcp.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+sdist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing / Linting
+.coverage
+coverage.json
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+tests/_artifacts/
+tests/_corpus/
+
+# Environment
+.env
+
+# Test data (real .ai files)
+tst/
+
+# Output / Debug
+output/
+reference/
+pgf_dump*.txt
+*.ai-meta.json
+output_test.*
